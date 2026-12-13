@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8B2E2E">
+<title>DOMID – Esempio 1: villetta singola</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --bordo:#8B2E2E; --bordo-scuro:#6E2222; --bordo-chiaro:#F6ECEC;
+    --antracite:#1F2937; --grigio:#6B7280; --linea:#E5E7EB;
+    --sfondo:#F8F9FA; --card:#FFFFFF; --ok:#2F7D4F; --ok-chiaro:#E8F3EC;
+    --lucchetto:#9CA3AF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--sfondo);color:var(--antracite);line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 40px}
+  h1,h2,.brand{font-family:Montserrat,system-ui,sans-serif}
+
+  header{background:var(--card);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--antracite);text-decoration:none}
+  .brand svg{width:26px;height:26px}
+  .code{font-family:Montserrat;font-weight:700;font-size:13px;color:var(--bordo);background:var(--bordo-chiaro);padding:4px 10px;border-radius:999px}
+
+  .hero{margin-top:16px;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .foto{height:220px;background:linear-gradient(135deg,#8B2E2E 0%,#3a1414 100%);display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+  .foto img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;display:block}
+  .foto .ph{opacity:.85;font-size:13px;text-align:center}
+  .foto .ph svg{width:56px;height:56px;display:block;margin:0 auto 6px}
+  .hero-body{padding:16px}
+  .tipo{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--bordo)}
+  .hero h1{font-size:22px;line-height:1.2;margin:4px 0 2px}
+  .luogo{color:var(--grigio);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:12px;font-weight:600;background:var(--sfondo);border:1px solid var(--linea);padding:4px 10px;border-radius:999px}
+
+  .accesso{margin-top:12px;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+  .accesso.pub{background:#FFF8E6;border:1px solid #F3E2B3}
+  .accesso.aut{background:var(--ok-chiaro);border:1px solid #BFDCCB}
+  .accesso svg{flex:0 0 18px;margin-top:1px}
+  .accesso b{display:block;font-size:14px}
+
+  section{margin-top:22px}
+  h2{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;background:var(--bordo);border-radius:2px}
+  .card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+
+  .dati{display:grid;grid-template-columns:1fr 1fr}
+  .dato{padding:12px 14px;border-bottom:1px solid var(--linea)}
+  .dato:nth-child(odd){border-right:1px solid var(--linea)}
+  .dato span{display:block;font-size:11.5px;color:var(--grigio);text-transform:uppercase;letter-spacing:.5px}
+  .dato strong{font-size:15px;font-weight:600}
+  .dato.lock strong{color:var(--lucchetto);font-weight:500;font-size:13.5px}
+
+  .timeline{padding:6px 14px 8px}
+  .ev{display:grid;grid-template-columns:52px 16px 1fr;gap:8px;padding:8px 0;position:relative}
+  .ev .anno{font-family:Montserrat;font-weight:700;font-size:14px;padding-top:1px}
+  .ev .punto{position:relative}
+  .ev .punto::before{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--bordo)}
+  .ev .punto::after{content:"";position:absolute;left:8px;top:15px;bottom:-14px;width:2px;background:var(--linea)}
+  .ev:last-child .punto::after{display:none}
+  .ev .tit{font-weight:600;font-size:14.5px}
+  .ev .sub{font-size:13px;color:var(--grigio)}
+
+  .doc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit}
+  .doc:last-child{border-bottom:0}
+  .doc .ic{width:34px;height:34px;border-radius:9px;background:var(--bordo-chiaro);color:var(--bordo);display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+  .doc .ic svg{width:18px;height:18px}
+  .doc .t{flex:1;min-width:0}
+  .doc .t b{display:block;font-size:14.5px;font-weight:600}
+  .doc .t small{font-size:12.5px;color:var(--grigio)}
+  .stato{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .stato.prot{background:#F3F4F6;color:var(--grigio)}
+  .stato.vis{background:var(--ok-chiaro);color:var(--ok)}
+  .nota{font-size:12px;color:var(--grigio);padding:10px 14px;background:var(--sfondo);border-top:1px solid var(--linea)}
+
+  .prof{padding:14px;display:flex;gap:12px;align-items:center}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--antracite);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:700;flex:0 0 44px}
+  .prof b{display:block}
+  .prof small{color:var(--grigio);font-size:13px}
+
+  .azioni{display:grid;gap:10px;margin-top:22px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn.prim{background:var(--bordo);color:#fff}
+  .btn.sec{background:var(--card);color:var(--antracite);border:1px solid var(--linea)}
+
+  dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,380px);margin:auto}
+  dialog::backdrop{background:rgba(17,24,39,.55)}
+  dialog h3{font-family:Montserrat;font-size:17px;margin-bottom:6px}
+  dialog p{font-size:14px;color:var(--grigio);margin-bottom:14px}
+  dialog input{width:100%;font-size:22px;letter-spacing:8px;text-align:center;padding:12px;border:1px solid var(--linea);border-radius:10px;font-family:Montserrat;font-weight:700}
+  dialog .err{color:var(--bordo);font-size:13px;min-height:18px;margin-top:6px}
+  dialog .row{display:flex;gap:8px;margin-top:10px}
+  dialog .row .btn{flex:1;padding:12px}
+
+  footer{text-align:center;font-size:12px;color:var(--grigio);margin-top:28px}
+  footer .brand{justify-content:center;font-size:15px;margin-bottom:4px}
+  footer .brand svg{width:18px;height:18px}
+  .legale{margin:14px auto 0;max-width:460px;font-size:11.5px;line-height:1.5;color:var(--grigio);text-align:center}
+  .legale b{color:var(--antracite);font-weight:600}
+  .demo{margin-top:14px;font-size:13px;color:var(--bordo);background:var(--bordo-chiaro);border-radius:12px;padding:9px 14px;text-align:center}
+  .hidden{display:none!important}
+  .legale,.nota,.accesso div{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="-2 -2 100.5 104" aria-hidden="true"><path fill="#8B2E2E" d="M0 0H50A46.5 50 0 0 1 50 100H0V82H48A27 32 0 0 0 48 18H0Z"/><rect fill="#8B2E2E" x="0" y="36.5" width="29" height="27"/></svg>DOMID</a>
+    <span class="code" id="codice"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="demo"><b>Esempio dimostrativo.</b> Casa e dati inventati.</p>
+
+  <div class="hero">
+    <div class="foto" id="foto"></div>
+    <div class="hero-body">
+      <div class="tipo" id="tipologia"></div>
+      <h1 id="indirizzo"></h1>
+      <div class="luogo" id="comune"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <div class="accesso pub" id="boxPub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <div><b>Scheda aperta dal QR</b>Vedi solo le informazioni che il proprietario ha scelto di mostrare a chi inquadra il QR. Dati catastali e documenti sono protetti.</div>
+  </div>
+  <div class="accesso aut hidden" id="boxAut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+    <div><b>Con il permesso del proprietario · <span id="ruolo"></span></b>Dimostrazione: così vede la scheda chi ha avuto il permesso.</div>
+  </div>
+
+  <section>
+    <h2>Dati principali</h2>
+    <div class="card dati" id="dati"></div>
+  </section>
+
+  <section>
+    <h2>La storia dell'immobile</h2>
+    <div class="card timeline" id="storia"></div>
+  </section>
+
+  <section>
+    <h2>Documenti nel fascicolo</h2>
+    <div class="card" id="documenti"></div>
+    <div class="card" style="margin-top:0;border-radius:0 0 14px 14px;box-shadow:none">
+      <div class="nota">Il segno ✓ indica che il documento è presente nel fascicolo, non che è stata verificata la conformità.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aggiornato da</h2>
+    <div class="card prof" id="prof"></div>
+  </section>
+
+  <div class="azioni">
+    <button class="btn prim" id="btnAccesso">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Prova la vista con il permesso
+    </button>
+    <a class="btn sec" id="btnRichiedi">Vuoi DOMID per la tua casa? Scrivici</a>
+    <button class="btn sec hidden" id="btnEsci">Torna alla scheda</button>
+  </div>
+
+  <footer>
+    <div class="brand"><svg viewBox="-2 -2 100.5 104" aria-hidden="true"><path fill="#8B2E2E" d="M0 0H50A46.5 50 0 0 1 50 100H0V82H48A27 32 0 0 0 48 18H0Z"/><rect fill="#8B2E2E" x="0" y="36.5" width="29" height="27"/></svg>DOMID</div>
+    L'identità digitale dell'immobile<br>
+    <span id="aggiornato"></span>
+    <p class="legale"><b>Esempio dimostrativo.</b> Immagine generata con intelligenza artificiale; indirizzo, dati e pratiche sono di fantasia e non si riferiscono a immobili o persone reali.<br>© 2026 DOMID · Tutti i diritti riservati · <a href="../condizioni.html" style="color:var(--bordo)">Condizioni d'uso</a> · <a href="../privacy.html" style="color:var(--bordo)">Privacy e note legali</a></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   DATI DELL'IMMOBILE — modificare solo questo blocco
+   visibile: "pubblico" = sempre visibile, "autorizzato" = solo con il permesso del proprietario
+   ============================================================ */
+const IMMOBILE = {
+  "codice": "ESEMPIO 1",
+  "tipologia": "Villetta singola",
+  "indirizzo": "Via dei Tigli 12",
+  "comune": "Valdoria (località di fantasia)",
+  "foto": "casa.jpg",
+  "chips": [
+    "Anno 1978",
+    "PT + 1°",
+    "168 m²",
+    "Classe A1"
+  ],
+  "ruoloDemo": "Agente immobiliare",
+  "contatto": "mailto:info@domid.it?subject=Informazioni%20su%20DOMID",
+  "aggiornato": "Ultimo aggiornamento: dicembre 2026",
+  "dati": [
+    {
+      "l": "Tipologia",
+      "v": "Casa singola",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Piani",
+      "v": "PT + 1°",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Anno costruz.",
+      "v": "1978",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Superficie cat.",
+      "v": "168 m²",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Classe energ.",
+      "v": "A1 · 58,40 kWh/m²a",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Abitabilità",
+      "v": "Sì · 1980",
+      "vis": "pubblico"
+    },
+    {
+      "l": "Categoria",
+      "v": "A/7 · 7,5 vani",
+      "vis": "autorizzato"
+    },
+    {
+      "l": "Foglio",
+      "v": "12",
+      "vis": "autorizzato"
+    },
+    {
+      "l": "Mappale / Sub",
+      "v": "345 / 1",
+      "vis": "autorizzato"
+    },
+    {
+      "l": "Stato",
+      "v": "Abitata",
+      "vis": "pubblico"
+    }
+  ],
+  "storia": [
+    {
+      "anno": "1978",
+      "tit": "Costruzione",
+      "sub": "Concessione edilizia n. 112 del 14/03/1978 · casa singola"
+    },
+    {
+      "anno": "1980",
+      "tit": "Abitabilità",
+      "sub": "Certificato n. 45 del 22/05/1980"
+    },
+    {
+      "anno": "1991",
+      "tit": "Condono del garage",
+      "sub": "Concessione in sanatoria n. 318 del 11/04/1991 · L. 47/1985"
+    },
+    {
+      "anno": "1999",
+      "tit": "Portico d'ingresso",
+      "sub": "DIA prot. 4127 del 09/06/1999"
+    },
+    {
+      "anno": "2008",
+      "tit": "Rifacimento del tetto",
+      "sub": "DIA prot. 7350 del 18/09/2008"
+    },
+    {
+      "anno": "2015",
+      "tit": "Nuova caldaia",
+      "sub": "Dichiarato dal proprietario · fattura e libretto"
+    },
+    {
+      "anno": "2019",
+      "tit": "Ristrutturazione interna",
+      "sub": "CILA prot. 2864 del 05/03/2019 · bagni e impianti"
+    },
+    {
+      "anno": "2019",
+      "tit": "Variazione catastale",
+      "sub": "Diversa distribuzione degli spazi interni"
+    },
+    {
+      "anno": "2022",
+      "tit": "Cappotto, pompa di calore, fotovoltaico",
+      "sub": "CILA-S prot. 5518 del 12/04/2022"
+    },
+    {
+      "anno": "2023",
+      "tit": "Attestato energetico (APE)",
+      "sub": "Classe A1 · valido fino al 20/02/2033"
+    }
+  ],
+  "documenti": [
+    {
+      "t": "Concessione edilizia 1978",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Abitabilità 1980",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Condono garage 1991",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "DIA portico 1999",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "DIA tetto 2008",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "CILA lavori interni 2019",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "CILA-S 2022",
+      "s": "Comune di Valdoria",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Variazione catastale 2019",
+      "s": "Agenzia delle Entrate · Catasto",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Visura catastale",
+      "s": "Agenzia delle Entrate · Catasto",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Planimetria catastale",
+      "s": "Agenzia delle Entrate · Catasto",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "Atto di provenienza",
+      "s": "Compravendita · 2014",
+      "vis": "autorizzato",
+      "file": ""
+    },
+    {
+      "t": "APE · classe A1",
+      "s": "Catasto energetico regionale · 2023",
+      "vis": "autorizzato",
+      "file": ""
+    }
+  ],
+  "professionista": {
+    "sigla": "ST",
+    "nome": "Studio tecnico di esempio",
+    "ruolo": "Tecnico incaricato"
+  }
+};
+</script>
+
+<script>
+(function(){
+  const D = IMMOBILE;
+  const $ = id => document.getElementById(id);
+  const icDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
+  const icCasa = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
+  const lucchetto = '🔒 Protetto';
+
+  function render(aut){
+    $("codice").textContent = D.codice;
+    $("tipologia").textContent = D.tipologia;
+    $("indirizzo").textContent = D.indirizzo;
+    $("comune").textContent = D.comune;
+    $("foto").innerHTML = D.foto ? `<img src="${D.foto}" alt="Foto dell'immobile">` : `<div class="ph">${icCasa}Foto dell'immobile</div>`;
+    $("chips").innerHTML = D.chips.map(c => `<span class="chip">${c}</span>`).join("");
+    $("aggiornato").textContent = D.aggiornato;
+
+    $("dati").innerHTML = D.dati.map(d => {
+      const vede = d.vis === "pubblico" || aut;
+      return `<div class="dato ${vede ? "" : "lock"}"><span>${d.l}</span><strong>${vede ? d.v : lucchetto}</strong></div>`;
+    }).join("");
+
+    $("storia").innerHTML = D.storia.map(e =>
+      `<div class="ev"><div class="anno">${e.anno}</div><div class="punto"></div><div><div class="tit">${e.tit}</div><div class="sub">${e.sub}</div></div></div>`
+    ).join("");
+
+    $("documenti").innerHTML = D.documenti.map(d => {
+      const vede = d.vis === "pubblico" || aut;
+      const stato = vede ? `<span class="stato vis">${d.file ? "Apri" : "✓ Consultabile"}</span>` : `<span class="stato prot">✓ Presente · 🔒</span>`;
+      const tag = vede && d.file ? "a" : "div";
+      const href = vede && d.file ? ` href="${d.file}" target="_blank" rel="noopener"` : "";
+      return `<${tag} class="doc"${href}><div class="ic">${icDoc}</div><div class="t"><b>${d.t}</b><small>${d.s}</small></div>${stato}</${tag}>`;
+    }).join("");
+
+    const p = D.professionista;
+    $("prof").innerHTML = `<div class="avatar">${p.sigla}</div><div><b>${p.nome}</b><small>${p.ruolo}</small></div>`;
+
+    $("boxPub").classList.toggle("hidden", aut);
+    $("boxAut").classList.toggle("hidden", !aut);
+    $("ruolo").textContent = D.ruoloDemo;
+    $("btnAccesso").classList.toggle("hidden", aut);
+    $("btnRichiedi").classList.toggle("hidden", aut);
+    $("btnEsci").classList.toggle("hidden", !aut);
+    $("btnRichiedi").href = D.contatto;
+  }
+
+  $("btnAccesso").onclick = () => { render(true); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("btnEsci").onclick = () => { render(false); window.scrollTo({top:0,behavior:"smooth"}); };
+
+  render(false);
+})();
+</script>
+</body>
+</html>
