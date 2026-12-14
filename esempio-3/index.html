@@ -78,6 +78,17 @@
   .stato.vis{background:var(--ok-chiaro);color:var(--ok)}
   .nota{font-size:12px;color:var(--grigio);padding:10px 14px;background:var(--sfondo);border-top:1px solid var(--linea)}
 
+  .conf{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--linea)}
+  .conf .segno{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .conf .segno svg{width:21px;height:21px}
+  .conf.ok .segno{background:var(--ok);color:#fff}
+  .conf.no .segno{background:#fff;color:var(--lucchetto);border:2px dashed #CBD0D8}
+  .conf .t{flex:1;min-width:0}
+  .conf .t b{display:block;font-size:14.5px;font-weight:600}
+  .conf .t small{display:block;font-size:12.5px;color:var(--grigio)}
+  .conf.ok .t small.quando{color:var(--ok);font-weight:600}
+  .conf a{flex:0 0 auto;font-size:13px;font-weight:600;color:#fff;background:var(--bordo);border-radius:10px;padding:12px 14px;text-decoration:none}
+  .conf a:focus-visible{outline:3px solid #E7CFCF;outline-offset:2px}
   .prof{padding:14px;display:flex;gap:12px;align-items:center}
   .avatar{width:44px;height:44px;border-radius:50%;background:var(--antracite);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-weight:700;flex:0 0 44px}
   .prof b{display:block}
@@ -135,9 +146,17 @@
     <div><b>Scheda aperta dal QR</b>Vedi solo le informazioni che il proprietario ha scelto di mostrare a chi inquadra il QR. Dati catastali e documenti sono protetti.</div>
   </div>
   <div class="accesso aut hidden" id="boxAut">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
     <div><b>Con il permesso del proprietario · <span id="ruolo"></span></b>Dimostrazione: così vede la scheda chi ha avuto il permesso.</div>
   </div>
+
+  <section>
+    <h2>Conformità dell'immobile</h2>
+    <div class="card">
+      <div id="conformita"></div>
+      <div class="nota">Avere DOMID non significa che l'immobile sia conforme. La V verde compare solo dopo la verifica di un tecnico e vale alla data indicata. La verifica è un servizio a parte, con preventivo, e serve il permesso del proprietario.</div>
+    </div>
+  </section>
 
   <section>
     <h2>Dati principali</h2>
@@ -153,7 +172,7 @@
     <h2>Documenti nel fascicolo</h2>
     <div class="card" id="documenti"></div>
     <div class="card" style="margin-top:0;border-radius:0 0 14px 14px;box-shadow:none">
-      <div class="nota">Il segno ✓ indica che il documento è presente nel fascicolo, non che è stata verificata la conformità.</div>
+      <div class="nota">«In archivio» vuol dire che il documento è nel fascicolo, non che la conformità è stata verificata.</div>
     </div>
   </section>
 
@@ -366,6 +385,10 @@ const IMMOBILE = {
       "file": ""
     }
   ],
+  "conformita": {
+    "catastale": null,
+    "urbanistica": null
+  },
   "professionista": {
     "sigla": "ST",
     "nome": "Studio tecnico di esempio",
@@ -402,10 +425,23 @@ const IMMOBILE = {
 
     $("documenti").innerHTML = D.documenti.map(d => {
       const vede = d.vis === "pubblico" || aut;
-      const stato = vede ? `<span class="stato vis">${d.file ? "Apri" : "✓ Consultabile"}</span>` : `<span class="stato prot">✓ Presente · 🔒</span>`;
+      const stato = vede ? `<span class="stato vis">${d.file ? "Apri" : "Consultabile"}</span>` : `<span class="stato prot">In archivio · 🔒</span>`;
       const tag = vede && d.file ? "a" : "div";
       const href = vede && d.file ? ` href="${d.file}" target="_blank" rel="noopener"` : "";
       return `<${tag} class="doc"${href}><div class="ic">${icDoc}</div><div class="t"><b>${d.t}</b><small>${d.s}</small></div>${stato}</${tag}>`;
+    }).join("");
+
+    /* V verde solo con una data di verifica e relazione firmata; altrimenti tasto "Richiedila" */
+    const VERIFICHE = [
+      {k:"catastale", t:"Conformità catastale", si:"La planimetria in Catasto corrisponde alla casa.", no:"La planimetria in Catasto corrisponde alla casa?"},
+      {k:"urbanistica", t:"Conformità urbanistica", si:"La casa corrisponde ai permessi del Comune.", no:"La casa corrisponde ai permessi del Comune?"}
+    ];
+    $("conformita").innerHTML = VERIFICHE.map(v => {
+      const c = (D.conformita || {})[v.k];
+      if (c && c.data) return `<div class="conf ok"><div class="segno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div class="t"><b>${v.t}</b><small class="quando">Verificata il ${c.data}</small><small>${v.si} ${c.tecnico}</small></div></div>`;
+      const ogg = encodeURIComponent(`Richiesta verifica: ${v.t.toLowerCase()} - DOMID ${D.codice}`);
+      const testo = encodeURIComponent(`Buongiorno,\r\nvorrei un preventivo per la verifica della ${v.t.toLowerCase()} dell'immobile DOMID ${D.codice}.\r\n\r\nSono (proprietario / acquirente / agenzia / altro): \r\nNome e cognome: \r\n`);
+      return `<div class="conf no"><div class="segno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></div><div class="t"><b>${v.t}</b><small>Non ancora verificata</small><small>${v.no}</small></div><a href="mailto:info@domid.it?subject=${ogg}&body=${testo}" aria-label="Richiedi la verifica della ${v.t.toLowerCase()}">Richiedila</a></div>`;
     }).join("");
 
     const p = D.professionista;
