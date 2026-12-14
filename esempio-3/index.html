@@ -431,13 +431,16 @@ const IMMOBILE = {
       return `<${tag} class="doc"${href}><div class="ic">${icDoc}</div><div class="t"><b>${d.t}</b><small>${d.s}</small></div>${stato}</${tag}>`;
     }).join("");
 
-    /* V verde solo con una data di verifica e relazione firmata; altrimenti tasto "Richiedila" */
+    /* Tre stati, nel blocco "conformita" dei dati:
+       null = tasto "Richiedila"; data + esito "positivo" = V verde (solo con relazione firmata);
+       data + esito "chiedere" = scritta grigia "Verifica eseguita, chiedi l'esito al proprietario" */
     const VERIFICHE = [
       {k:"catastale", t:"Conformità catastale", si:"La planimetria in Catasto corrisponde alla casa.", no:"La planimetria in Catasto corrisponde alla casa?"},
       {k:"urbanistica", t:"Conformità urbanistica", si:"La casa corrisponde ai permessi del Comune.", no:"La casa corrisponde ai permessi del Comune?"}
     ];
     $("conformita").innerHTML = VERIFICHE.map(v => {
       const c = (D.conformita || {})[v.k];
+      if (c && c.data && c.esito !== "positivo") return `<div class="conf no"><div class="segno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></div><div class="t"><b>${v.t}</b><small>Verifica eseguita il ${c.data}</small><small>Chiedi l'esito al proprietario.</small></div></div>`;
       if (c && c.data) return `<div class="conf ok"><div class="segno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div class="t"><b>${v.t}</b><small class="quando">Verificata il ${c.data}</small><small>${v.si} ${c.tecnico}</small></div></div>`;
       const ogg = encodeURIComponent(`Richiesta verifica: ${v.t.toLowerCase()} - DOMID ${D.codice}`);
       const testo = encodeURIComponent(`Buongiorno,\r\nvorrei un preventivo per la verifica della ${v.t.toLowerCase()} dell'immobile DOMID ${D.codice}.\r\n\r\nSono (proprietario / acquirente / agenzia / altro): \r\nNome e cognome: \r\n`);
